@@ -24,7 +24,7 @@ First, get the code on your local machine.
 
 ```bash
 # Fork the Android Frontend and then clone it in base folder
-git clone https://github.com/<your_username>/Student-Hub.git
+git clone https://github.com/<your_username>/Student-Hub-App.git
 cd Student-Hub
 
 # Fork the Backend Server and then clone it in base folder
