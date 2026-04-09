@@ -179,6 +179,13 @@ service cloud.firestore {
 }
 ```
 
+To add Admin do these steps in firestore
+   - Add a admin collection
+   - Then add a document in the following format
+        - Document ID => email id of the admin
+        - Field => email
+             - String => email id of the admin
+
 ### Step 4: Configure the Android App (`Constants.kt`)
 This is the most crucial part. You need to link your API keys and the deployed backend URLs dynamically.
 
