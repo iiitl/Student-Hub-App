@@ -82,7 +82,7 @@ class AcceptOrRejectPapers : AppCompatActivity() {
                 state1=1
             } else {
                 supportFragmentManager.beginTransaction().apply {
-                    remove(upload)
+                    remove(group)
                     commit()
                 }
                 state1=0
