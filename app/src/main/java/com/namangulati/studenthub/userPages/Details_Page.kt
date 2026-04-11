@@ -41,7 +41,7 @@ class Details_Page : AppCompatActivity() {
             insets
         }
         val etemail=findViewById<EditText>(R.id.etemail)
-        val person = intent.getSerializableExtra("EXTRA_USER_DETAILS") as? UserDetailsModel
+        val person = intent.getSerializableExtra(getString(R.string.extra_user_details)) as? UserDetailsModel
         val etName=findViewById<EditText>(R.id.etName)
         profileImage=findViewById<ImageView>(R.id.profileImage)
 
@@ -63,7 +63,10 @@ class Details_Page : AppCompatActivity() {
                             etMobileDetails.setText(user.mobile ?: "")
 
                             if (!user.photo.isNullOrEmpty()) {
-                                val imageUrl = user.photo?.replace("http://", "https://")
+                                val imageUrl = user.photo?.replace(getString(R.string.protocol_http),
+                                    getString(
+                                        R.string.protocol_https
+                                    ))
                                 Glide.with(this@Details_Page)
                                     .load(imageUrl)
                                     .circleCrop()
@@ -103,19 +106,19 @@ class Details_Page : AppCompatActivity() {
             var mobileText = etMobileDetails.text.toString().trim()
 
             if (mobileText.isEmpty()) {
-                Toast.makeText(this, "Please enter mobile number", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.enter_mobileno), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             mobileText = mobileText.trimStart('0')
 
             if (mobileText.length != 10 || !mobileText.all { it.isDigit() }) {
 
-                Toast.makeText(this, "Invalid mobile number", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.invalid_mob_no), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
             if (etName.text.toString().isEmpty()) {
-                Toast.makeText(this, "Please enter  Name", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.name_request), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -125,37 +128,41 @@ class Details_Page : AppCompatActivity() {
                 if(!(groups.contains(year))){
                     groups.add(year)
                 }
-                if(!(groups.contains("0000"))){
-                    groups.add("0000")
+                if(!(groups.contains(getString(R.string._0000)))){
+                    groups.add(getString(R.string._0000))
                 }
             }
 
-            val userDetails= UserDetailsModel(etName.text.toString(),etemail.text.toString(), etMobileDetails.text.toString(),profileImageUrl,person?.uid,groups?: arrayListOf(),"Online")
-            Log.d("Hello7",userDetails.photo.toString())
+            val userDetails= UserDetailsModel(etName.text.toString(),etemail.text.toString(), etMobileDetails.text.toString(),profileImageUrl,person?.uid,groups?: arrayListOf(),
+                getString(
+                    R.string._status
+                ))
+            Log.d(getString(R.string.hello_),userDetails.photo.toString())
             FirebaseUserDatabaseUtils.saveUser(this,userDetails) { success ->
                 if (success) {
-                    Toast.makeText(this, "User saved!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.user_saved), Toast.LENGTH_SHORT).show()
                 }
 
                 else {
-                    Toast.makeText(this, "Failed to save user!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.user_save_failed), Toast.LENGTH_SHORT).show()
                 }
             }
 
             Intent(this, Dashboard::class.java).also {
-                it.putExtra("EXTRA_USER_DETAILS", userDetails)
+                it.putExtra(getString(R.string.extra_user_details), userDetails)
                 it.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(it)
                 finish()
             }
 
-            Toast.makeText(this, "Welcome ${etName.text.toString()} to our App", Toast.LENGTH_LONG).show()
-    }
+            Toast.makeText(this,
+                getString(R.string.welcome_toast, etName.text.toString()), Toast.LENGTH_LONG).show()
+        }
         profileImage.setOnClickListener {
             requestExternalStoragePermission(this)
-            Log.d("Hello","Hello")
-            pickImageLauncher.launch("image/*")
-            Log.d("Hello","Hello")
+            Log.d(getString(R.string.hello), getString(R.string._hello))
+            pickImageLauncher.launch(getString(R.string._image))
+            Log.d(getString(R.string.hello), getString(R.string.hello))
         }
 
         val logout=findViewById<com.google.android.material.button.MaterialButton>(R.id.logout)
@@ -177,9 +184,9 @@ class Details_Page : AppCompatActivity() {
     ) { uri: Uri? ->
         if (uri != null) {
             val url=""
-            Log.d("Hello2","Hello2")
+            Log.d(getString(R.string.hello_2), getString(R.string.hello_2))
             uploadDocumentToServer(this,uri){ media->
-                Log.d("Hello3",media.toString())
+                Log.d(getString(R.string.hello_3),media.toString())
                 if(media!=null){
 //                    profileImageUrl = media.data.url
                 }
@@ -188,7 +195,9 @@ class Details_Page : AppCompatActivity() {
                 }
             }
             if (!uri.toString().isNullOrEmpty()) {
-                val imageUrl = uri.toString()?.replace("http://", "https://")
+                val imageUrl = uri.toString()?.replace(getString(R.string.protocol_http), getString(
+                    R.string.protocol_https
+                ))
                 Glide.with(this@Details_Page)
                     .load(imageUrl)
                     .circleCrop()

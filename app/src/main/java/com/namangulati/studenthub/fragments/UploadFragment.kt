@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.ViewModelProvider
 import com.namangulati.studenthub.LiveDataViewModel
+import com.namangulati.studenthub.R
 import com.namangulati.studenthub.databinding.FragmentUploadBinding
 import com.namangulati.studenthub.models.NotConfirmedPapersModel
 import com.namangulati.studenthub.models.PapersModel
@@ -48,13 +49,15 @@ class UploadFragment : Fragment() {
             binding.progressBar.visibility=View.VISIBLE
             if (subject.text.toString().isNotEmpty() && semester.text.toString().isNotEmpty() && year.text.toString().isNotEmpty() && exam.text.toString().isNotEmpty()) {
                 try{
-                    pickDocument.launch("*/*")
+                    pickDocument.launch(getString(R.string.string_mime))
                 } catch (error:Error){
-                    Toast.makeText(requireContext(),"Unable to Upload",Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(),
+                        getString(R.string.unable_2_upload),Toast.LENGTH_SHORT).show()
                     binding.progressBar.visibility=View.GONE
                 }
             } else {
-                Toast.makeText(requireContext(),"Please fill all the details",Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(),
+                    getString(R.string.error_fill_details),Toast.LENGTH_SHORT).show()
                 binding.progressBar.visibility=View.GONE
                 return@setOnClickListener
             }
@@ -64,19 +67,22 @@ class UploadFragment : Fragment() {
             if(!uploadedUrl.isNullOrEmpty()){
                 val paper= NotConfirmedPapersModel(subject.text.toString(),semester.text.toString().toIntOrNull(),year.text.toString().toIntOrNull(),exam.text.toString(),uploadedUrl,profile.email)
                 try{
-                FirebasePapersDatabaseUtils.addPapers(requireContext(),paper){
-                    Toast.makeText(requireContext(),"Paper Submitted",Toast.LENGTH_SHORT).show()
-                    binding.tvSubject.text.clear()
-                    binding.tvSemester.text.clear()
-                    binding.tvYear.text.clear()
-                    binding.tvExam.text.clear()
-                    uploadedUrl=""
-                } } catch (error:Error){
-                    Toast.makeText(requireContext(),"Paper Not Submitted",Toast.LENGTH_SHORT).show()
+                    FirebasePapersDatabaseUtils.addPapers(requireContext(),paper){
+                        Toast.makeText(requireContext(),
+                            getString(R.string.msg_paper_submitted),Toast.LENGTH_SHORT).show()
+                        binding.tvSubject.text.clear()
+                        binding.tvSemester.text.clear()
+                        binding.tvYear.text.clear()
+                        binding.tvExam.text.clear()
+                        uploadedUrl=""
+                    } } catch (error:Error){
+                    Toast.makeText(requireContext(),
+                        getString(R.string.msg_not_submitted),Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
             } else {
-                Toast.makeText(requireContext(),"Please Upload Document",Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(),
+                    getString(R.string.request_upload_docs),Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
         }
@@ -91,15 +97,17 @@ class UploadFragment : Fragment() {
             uploadDocumentToServer(requireContext(), uri) { media ->
                 binding.progressBar.visibility=View.GONE
                 if (media != null) {
-                    Log.d("Hello",media.toString())
+                    Log.d(getString(R.string._hello),media.toString())
                     uploadedUrl = media.data.url
-                    Toast.makeText(requireContext(),"Uploaded",Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(),
+                        getString(R.string.msg_uploaded),Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(requireContext(), "Failed to upload document", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(),
+                        getString(R.string.error_failed_upload), Toast.LENGTH_SHORT).show()
                 }
             }
         } else {
-            Log.d("UploadFragment", "No file selected")
+            Log.d(getString(R.string.msg_uploadfragment), getString(R.string.msg_nofile_selected))
         }
     }
 }
