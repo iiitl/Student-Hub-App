@@ -40,7 +40,10 @@
             android:layout_marginHorizontal="20dp"
 
             android:background="@drawable/rounded_four_sides"
-            android:layout_marginVertical="15dp" />
+            android:layout_marginVertical="15dp"
+            android:iconifiedByDefault="false"
+            android:focusable="true"
+            android:clickable="true"/>
 
         <ProgressBar
             android:id="@+id/progressBar1"
@@ -73,7 +76,10 @@
             android:layout_height="wrap_content"
             android:visibility="gone"
             android:layout_marginHorizontal="20dp"
-            android:layout_marginVertical="15dp" />
+            android:layout_marginVertical="15dp"
+            android:iconifiedByDefault="false"
+            android:focusable="true"
+            android:clickable="true"/>
 
         <androidx.recyclerview.widget.RecyclerView
             android:layout_marginTop="10dp"

@@ -27,6 +27,8 @@ import com.namangulati.studenthub.uiutils.NavigationMenuLauncher.launchNavigatio
 import com.namangulati.studenthub.utils.FirebaseUserDatabaseUtils.loadAllChats
 import com.namangulati.studenthub.utils.FirebaseUserDatabaseUtils.loadAllUsers
 import java.util.Locale
+import android.view.inputmethod.InputMethodManager
+import android.content.Context
 
 class Chat : AppCompatActivity() {
     private lateinit var contactRecyclerView: RecyclerView
@@ -123,7 +125,15 @@ class Chat : AppCompatActivity() {
 
         searchView = findViewById(R.id.searchView)
         searchView.clearFocus()
-        styleSearchView(searchView)
+        searchView.setOnClickListener {
+            val searchEditText =
+                searchView.findViewById<EditText>(androidx.appcompat.R.id.search_src_text)
+
+            searchEditText.requestFocus()
+
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            imm.showSoftInput(searchEditText, InputMethodManager.SHOW_IMPLICIT)
+        }
 
         searchView.setOnQueryTextListener(object :
             androidx.appcompat.widget.SearchView.OnQueryTextListener {
@@ -140,7 +150,15 @@ class Chat : AppCompatActivity() {
 
         searchView1 = findViewById(R.id.searchView1)
         searchView1.clearFocus()
-        styleSearchView(searchView1)
+        searchView1.setOnClickListener {
+            val searchEditText =
+                searchView1.findViewById<EditText>(androidx.appcompat.R.id.search_src_text)
+
+            searchEditText.requestFocus()
+
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            imm.showSoftInput(searchEditText, InputMethodManager.SHOW_IMPLICIT)
+        }
 
         searchView1.setOnQueryTextListener(object :
             androidx.appcompat.widget.SearchView.OnQueryTextListener {
