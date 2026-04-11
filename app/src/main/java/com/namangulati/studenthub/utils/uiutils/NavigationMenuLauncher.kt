@@ -48,11 +48,13 @@ object NavigationMenuLauncher {
                                 intent.putExtra("EXTRA_USER_DETAILS", person)
                                 activity.startActivity(intent)
                             } else {
-                                Toast.makeText(activity, "Access Denied: You do not have admin privileges.", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(activity,
+                                    activity.getString(R.string.msg_deniedaccess), Toast.LENGTH_SHORT).show()
                             }
                         }
                     } else {
-                        Toast.makeText(activity, "Error: User email not found.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(activity,
+                            activity.getString(R.string.email_not_found), Toast.LENGTH_SHORT).show()
                     }
                 }
                 R.id.nav_profile -> {

@@ -10,6 +10,7 @@ import com.namangulati.studenthub.Database.PapersDatabase
 import com.namangulati.studenthub.models.NotConfirmedPapersModel
 import com.namangulati.studenthub.models.PapersModel
 import androidx.lifecycle.lifecycleScope
+import com.namangulati.studenthub.R
 import com.namangulati.studenthub.modelsRoom.PapersModelRoom
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -47,7 +48,8 @@ object FirebasePapersDatabaseUtils {
         paper.key = newRef.id
         newRef.set(paper)
             .addOnFailureListener { e ->
-                Toast.makeText(context, "Failed to upload paper: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context,
+                    context.getString(R.string.error_upload_failed, e.message), Toast.LENGTH_SHORT).show()
                 onResult(false)
             }
             .addOnSuccessListener {
@@ -91,7 +93,7 @@ object FirebasePapersDatabaseUtils {
             .addOnFailureListener { e ->
                 Toast.makeText(
                     context,
-                    "Failed to delete paper: ${e.message}",
+                    context.getString(R.string.error_failed_to_delete, e.message),
                     Toast.LENGTH_SHORT
                 ).show()
                 onResult(false)

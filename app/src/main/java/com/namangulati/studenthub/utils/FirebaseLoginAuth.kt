@@ -14,6 +14,7 @@ import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
+import com.namangulati.studenthub.R
 import com.namangulati.studenthub.controllers.OnlineOfflineStatus
 import com.namangulati.studenthub.models.UserDetailsModel
 import com.namangulati.studenthub.userPages.Dashboard
@@ -43,7 +44,8 @@ object FirebaseLoginAuth {
                     val iiitlPattern = Regex("^[A-Za-z0-9._%+-]+@iiitl\\.ac\\.in$", RegexOption.IGNORE_CASE)
 
                     if (!email?.let { iiitlPattern.matches(it) }!!) {
-                        Toast.makeText(activity, "Please enter a valid IIITL email (e.g., name@iiitl.ac.in)", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(activity,
+                            activity.getString(R.string.error_invalid_email), Toast.LENGTH_SHORT).show()
                     }
 
 //                    if (false){}
@@ -86,7 +88,8 @@ object FirebaseLoginAuth {
                             }
                         }
 
-                        Toast.makeText(activity, "Google sign-in successful!", Toast.LENGTH_SHORT)
+                        Toast.makeText(activity,
+                            activity.getString(R.string.msg_sign_in_success), Toast.LENGTH_SHORT)
                             .show()
                     }
 
@@ -96,7 +99,7 @@ object FirebaseLoginAuth {
                     Log.w(TAG, "signInWithCredential:failure", task.exception)
                     Toast.makeText(
                         activity,
-                        "Firebase authentication failed: ${task.exception?.message}",
+                        activity.getString(R.string.error_firebase_auth, task.exception?.message),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -110,7 +113,8 @@ object FirebaseLoginAuth {
                 val user = result.user
                 if (user != null) {
                     if (user.isEmailVerified) {
-                        Toast.makeText(activity, "Login successful!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(activity,
+                            activity.getString(R.string.login_success), Toast.LENGTH_SHORT).show()
                         
                         val uid = user.uid
                         FirebaseUserDatabaseUtils.loadUserByUid(activity, uid) { dbUser ->
@@ -139,13 +143,15 @@ object FirebaseLoginAuth {
                             activity.finish()
                         }
                     } else {
-                        Toast.makeText(activity, "Please verify your email before logging in.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(activity,
+                            activity.getString(R.string.error_verify), Toast.LENGTH_LONG).show()
                         auth.signOut()
                     }
                 }
             }
             .addOnFailureListener { e ->
-                Toast.makeText(activity, "Login failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity,
+                    activity.getString(R.string.error_login, e.message), Toast.LENGTH_SHORT).show()
             }
     }
 
@@ -156,9 +162,14 @@ object FirebaseLoginAuth {
                 result.user?.sendEmailVerification()
                     ?.addOnCompleteListener { task ->
                         if (task.isSuccessful) {
-                            Toast.makeText(activity, "Verification email sent! Check your inbox.", Toast.LENGTH_LONG).show()
+                            Toast.makeText(activity,
+                                activity.getString(R.string.msg_sent_email), Toast.LENGTH_LONG).show()
                         } else {
-                            Toast.makeText(activity, "Failed to send verification email: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(activity,
+                                activity.getString(
+                                    R.string.error_emailverify,
+                                    task.exception?.message
+                                ), Toast.LENGTH_SHORT).show()
                         }
                     }
             }
@@ -166,7 +177,8 @@ object FirebaseLoginAuth {
                 if (e.message?.contains("already in use") == true) {
                     signInUser(activity,email, password)
                 } else {
-                    Toast.makeText(activity, "Registration failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity,
+                        activity.getString(R.string.error_registration_fail, e.message), Toast.LENGTH_SHORT).show()
                 }
             }
     }
@@ -180,7 +192,7 @@ object FirebaseLoginAuth {
                 if (!signInMethods.isNullOrEmpty()) {
                     Toast.makeText(
                         activity,
-                        "Account found. Enter password to sign in.",
+                        activity.getString(R.string.msg_foundacc),
                         Toast.LENGTH_SHORT
                     ).show()
                     signInUser(activity,email, password)
@@ -189,9 +201,10 @@ object FirebaseLoginAuth {
                 }
             }
             .addOnFailureListener { e ->
-                Toast.makeText(activity, "Failed to check email: ${e.message}", Toast.LENGTH_LONG)
+                Toast.makeText(activity,
+                    activity.getString(R.string.error_email_chkfail, e.message), Toast.LENGTH_LONG)
                     .show()
-                Log.d("LoginDebug", "Failed to check email: ${e.message}")
+                Log.d("LoginDebug", activity.getString(R.string.error_email_chkfail, e.message))
             }
     }
 

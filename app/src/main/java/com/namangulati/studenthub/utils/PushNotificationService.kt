@@ -4,6 +4,7 @@
     import com.google.firebase.firestore.FirebaseFirestore
     import com.google.firebase.messaging.FirebaseMessagingService
     import com.google.firebase.messaging.RemoteMessage
+    import com.namangulati.studenthub.R
     import com.namangulati.studenthub.userPages.MessagePage
     import com.namangulati.studenthub.utils.NotificationUtils.notificationHighPriority
 
@@ -20,8 +21,8 @@
 
         override fun onMessageReceived(message: RemoteMessage) {
             super.onMessageReceived(message)
-            val title = message.notification?.title ?: "New Notification"
-            val body = message.notification?.body ?: "You have a new message"
+            val title = message.notification?.title ?: getString(R.string.msg_new_notify)
+            val body = message.notification?.body ?: getString(R.string.msg_newmsg)
 
             sendNotification(title, body)
         }

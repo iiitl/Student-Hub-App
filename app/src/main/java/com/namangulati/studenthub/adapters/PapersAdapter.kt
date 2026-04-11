@@ -8,6 +8,7 @@ import android.os.Environment
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.namangulati.studenthub.R
 import com.namangulati.studenthub.databinding.PapersRecyclerBinding
 import com.namangulati.studenthub.modelsRoom.PapersModelRoom
 
@@ -51,8 +52,8 @@ class PapersAdapter(
                     val downloadUrl = fileUrl.replace("/upload/", "/upload/fl_attachment/")
                     val fileName = fileUrl.substringAfterLast("/")
                     val request = DownloadManager.Request(Uri.parse(downloadUrl))
-                        .setTitle("Downloading $fileName")
-                        .setDescription("Please wait...")
+                        .setTitle(context.getString(R.string.downloading_msg, fileName))
+                        .setDescription(context.getString(R.string.msg_pleasewait))
                         .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                         .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
                         .setAllowedOverMetered(true)

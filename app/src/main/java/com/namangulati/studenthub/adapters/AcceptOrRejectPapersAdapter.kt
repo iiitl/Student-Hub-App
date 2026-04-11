@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.namangulati.studenthub.API.FcmUtilits.sendBroadcastMessage
+import com.namangulati.studenthub.R
 import com.namangulati.studenthub.databinding.PapersRecyclerBinding
 import com.namangulati.studenthub.models.NotConfirmedPapersModel
 import com.namangulati.studenthub.models.PapersModel
@@ -56,8 +57,8 @@ class AcceptOrRejectPapersAdapter (
                 val downloadUrl = fileUrl.replace("/upload/", "/upload/fl_attachment/")
                 val fileName = fileUrl.substringAfterLast("/")
                 val request = DownloadManager.Request(Uri.parse(downloadUrl))
-                    .setTitle("Downloading $fileName")
-                    .setDescription("Please wait...")
+                    .setTitle(context.getString(R.string.downloading_msg, fileName))
+                    .setDescription(context.getString(R.string.msg_pleasewait))
                     .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                     .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
                     .setAllowedOverMetered(true)
@@ -75,13 +76,14 @@ class AcceptOrRejectPapersAdapter (
         holder.binding.tick.setOnClickListener(){
             val paperKey = paper.key
             if (paperKey.isNullOrEmpty()) {
-                Toast.makeText(context, "Cannot delete: paper key is missing", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context,
+                    context.getString(R.string.msg_missingpaperkey), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             FirebasePapersDatabaseUtils.confirmPapers(context,paper){
                 FirebasePapersDatabaseUtils.deletePaper(context,paper.key!!){
                     holder.itemView.post {
-                        sendBroadcastMessage("New Paper Added")
+                        sendBroadcastMessage(context.getString(R.string.msg_newpaperadded))
                         val pos = holder.adapterPosition
                         if (pos != RecyclerView.NO_POSITION) {
                             (papers as MutableList).removeAt(pos)
@@ -95,7 +97,8 @@ class AcceptOrRejectPapersAdapter (
         holder.binding.cross.setOnClickListener(){
             val paperKey = paper.key
             if (paperKey.isNullOrEmpty()) {
-                Toast.makeText(context, "Cannot delete: paper key is missing", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context,
+                    context.getString(R.string.msg_missingpaperkey), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 

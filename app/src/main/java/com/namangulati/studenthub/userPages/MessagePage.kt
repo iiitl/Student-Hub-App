@@ -93,7 +93,7 @@ class MessagePage : AppCompatActivity() {
 
         loadUserByUid(this, ruid!!) { user ->
             if (user == null) {
-                Toast.makeText(this, "User not found", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.error_user_notfound), Toast.LENGTH_SHORT).show()
                 finish()
                 return@loadUserByUid
             }

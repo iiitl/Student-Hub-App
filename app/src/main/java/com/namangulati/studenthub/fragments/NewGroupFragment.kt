@@ -45,11 +45,13 @@ class NewGroupFragment : Fragment() {
                 try{
                     pickDocument.launch("image/*")
                 } catch (error:Error){
-                    Toast.makeText(requireContext(),"Unable to Upload", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(),
+                        getString(R.string.unable_2_upload), Toast.LENGTH_SHORT).show()
                     binding.progressBar.visibility=View.GONE
                 }
             } else {
-                Toast.makeText(requireContext(),"Please fill all the details", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(),
+                    getString(R.string.error_fill_details), Toast.LENGTH_SHORT).show()
                 binding.progressBar.visibility=View.GONE
                 return@setOnClickListener
             }
@@ -75,14 +77,17 @@ class NewGroupFragment : Fragment() {
                             name.text.clear()
                             binding.tvGroup.text.clear()
                             uploadedUrl=""
-                            Toast.makeText(requireContext(),"Group Created",Toast.LENGTH_SHORT).show()
+                            Toast.makeText(requireContext(),
+                                getString(R.string.msg_groupcreated),Toast.LENGTH_SHORT).show()
                     }
                      } catch (error:Error){
-                    Toast.makeText(requireContext(),"Group Not Created",Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(),
+                        getString(R.string.msg_groupnot_created),Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
             } else {
-                Toast.makeText(requireContext(),"Please Upload Picture",Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(),
+                    getString(R.string.error_upload_picture),Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
         }
@@ -101,7 +106,8 @@ class NewGroupFragment : Fragment() {
                 if (media != null) {
                     uploadedUrl = media.data.url
                 } else {
-                    Toast.makeText(requireContext(), "Failed to upload document", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(),
+                        getString(R.string.error_failed_upload), Toast.LENGTH_SHORT).show()
                 }
             }
         } else {

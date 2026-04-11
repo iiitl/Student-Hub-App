@@ -17,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.ViewCompat
@@ -33,7 +34,9 @@ class ChatBot : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
+                Surface(modifier = Modifier
+                    .fillMaxSize()
+                    .systemBarsPadding()) {
                     ChatPage(chatViewModel)
                 }
             }
@@ -70,7 +73,7 @@ fun AppHeader() {
             .padding(16.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text("Student Hub", fontSize = 22.sp, color = MaterialTheme.colorScheme.primary)
+        Text(stringResource(R.string.app_name), fontSize = 22.sp, color = MaterialTheme.colorScheme.primary)
     }
 }
 
@@ -87,7 +90,7 @@ fun MessageList(messages: List<Message>, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Ask me anything", fontSize = 20.sp)
+            Text(stringResource(R.string.ask_anythingmsg), fontSize = 20.sp)
         }
     } else {
         LazyColumn(
@@ -145,13 +148,13 @@ fun MessageInput(onMessageSend: (String) -> Unit) {
             value = message,
             onValueChange = { message = it },
             modifier = Modifier.weight(1f),
-            placeholder = { Text("Ask anything...") }
+            placeholder = { Text(stringResource(R.string.msg_ask)) }
         )
         IconButton(onClick = {
             onMessageSend(message)
             message = ""
         }) {
-            Icon(Icons.Default.Send, contentDescription = "Send")
+            Icon(Icons.Default.Send, contentDescription = stringResource(R.string.msg__send))
         }
     }
 }

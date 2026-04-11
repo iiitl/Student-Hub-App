@@ -5,6 +5,7 @@ import android.util.Log
 import android.widget.Toast
 import com.google.firebase.FirebaseApp
 import com.google.firebase.firestore.FirebaseFirestore
+import com.namangulati.studenthub.R
 import com.namangulati.studenthub.models.ContactsModel
 import com.namangulati.studenthub.models.Groups
 import com.namangulati.studenthub.models.UserDetailsModel
@@ -26,7 +27,8 @@ object FirebaseUserDatabaseUtils {
             }
             .addOnFailureListener { e ->
                 Log.e("Profile", "Failed to read user", e)
-                Toast.makeText(context, "Read failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context,
+                    context.getString(R.string.error_read, e.message), Toast.LENGTH_SHORT).show()
                 onResult(null)
             }
     }
@@ -49,7 +51,8 @@ object FirebaseUserDatabaseUtils {
         if (user.uid != null) {
             usersRef.document(user.uid!!).set(user)
                 .addOnFailureListener { e ->
-                    Toast.makeText(context, "Failed to save : ${e.message}", Toast.LENGTH_SHORT)
+                    Toast.makeText(context,
+                        context.getString(R.string.error_save, e.message), Toast.LENGTH_SHORT)
                         .show()
                     onResult(false)
                 }
@@ -226,7 +229,7 @@ object FirebaseUserDatabaseUtils {
             .addOnFailureListener { e ->
                 Toast.makeText(
                     context,
-                    "Failed to save group: ${e.message}",
+                    context.getString(R.string.error_savegroup, e.message),
                     Toast.LENGTH_SHORT
                 ).show()
                 onResult(false)

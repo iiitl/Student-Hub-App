@@ -107,14 +107,14 @@ class AcceptOrRejectPapers : AppCompatActivity() {
         val email = person?.email ?: ""
         
         if (email.isEmpty()) {
-            Toast.makeText(this, "Access Denied: You do not have admin privileges.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.msg_deniedaccess), Toast.LENGTH_SHORT).show()
             finish()
             return
         }
 
         FirebaseUserDatabaseUtils.checkIfAdmin(this, email) { isAdmin ->
             if (!isAdmin) {
-                Toast.makeText(this, "Access Denied: You do not have admin privileges.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.msg_deniedaccess), Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
