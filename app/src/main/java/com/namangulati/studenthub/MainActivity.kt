@@ -87,7 +87,11 @@ class MainActivity : AppCompatActivity() {
         val currentUser = auth.currentUser
         if (currentUser != null) {
             var uid= currentUser.uid
+
+            progressBar.visibility = View.VISIBLE
+            isLoading = false
                 FirebaseUserDatabaseUtils.loadUserByUid(this,uid) { user ->
+                    progressBar.visibility = View.GONE
                     if (user != null) {
                         val userDetails = UserDetailsModel(user.name?: "", currentUser.email ?: "", user.mobile?: "", user.photo?: "", user.uid, user.groups?: arrayListOf())
                         if (user.mobile?.length!=10) {
@@ -99,6 +103,7 @@ class MainActivity : AppCompatActivity() {
                                 startActivity(this)
                             }
                         } else {
+
                             (application as OnlineOfflineStatus).startPresenceListener()
                             Intent(this, Dashboard::class.java).apply {
                                 putExtra("EXTRA_USER_DETAILS", userDetails)
@@ -111,6 +116,7 @@ class MainActivity : AppCompatActivity() {
 
                     else
                     {
+
                         (application as OnlineOfflineStatus).startPresenceListener()
                         val userDetails = UserDetailsModel( "",  "", "", "", uid, arrayListOf())
                         Intent(this, Details_Page::class.java).apply {
