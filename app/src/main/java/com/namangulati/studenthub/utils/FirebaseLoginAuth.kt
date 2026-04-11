@@ -39,10 +39,7 @@ object FirebaseLoginAuth {
                     var finalEmail= email
                     var finalMobile=phone
                     var finalphoto=photoUrl
-
-                    val iiitlPattern = Regex("^[A-Za-z0-9._%+-]+@iiitl\\.ac\\.in$", RegexOption.IGNORE_CASE)
-
-                    if (!email?.let { iiitlPattern.matches(it) }!!) {
+                    if (!email?.let { AppConstants.IIITL_EMAIL_REGEX.matches(it) }!!) {
                         Toast.makeText(activity, "Please enter a valid IIITL email (e.g., name@iiitl.ac.in)", Toast.LENGTH_SHORT).show()
                     }
 

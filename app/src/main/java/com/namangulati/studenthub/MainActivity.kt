@@ -39,6 +39,7 @@ import com.namangulati.studenthub.controllers.OnlineOfflineStatus
 import com.namangulati.studenthub.models.UserDetailsModel
 import com.namangulati.studenthub.userPages.Dashboard
 import com.namangulati.studenthub.userPages.Details_Page
+import com.namangulati.studenthub.utils.AppConstants
 import com.namangulati.studenthub.utils.FirebaseLoginAuth
 import com.namangulati.studenthub.utils.FirebaseUserDatabaseUtils
 import com.namangulati.studenthub.utils.PermissionsUtils.reqNotificationPermission
@@ -140,9 +141,9 @@ class MainActivity : AppCompatActivity() {
             progressBar.visibility = View.VISIBLE
             val emailText = etEmail.text.toString().trim()
 
-            val iiitlPattern = Regex("^[A-Za-z0-9._%+-]+@iiitl\\.ac\\.in$", RegexOption.IGNORE_CASE)
 
-            if (!iiitlPattern.matches(emailText)) {
+
+            if (!AppConstants.IIITL_EMAIL_REGEX.matches(emailText)) {
                 progressBar.visibility = View.GONE
                 Toast.makeText(this, "Please enter a valid IIITL email (e.g., name@iiitl.ac.in)", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -164,9 +165,9 @@ class MainActivity : AppCompatActivity() {
 
         tvForgotPassword.setOnClickListener {
             val emailText = etEmail.text.toString().trim()
-            val iiitlPattern = Regex("^[A-Za-z0-9._%+-]+@iiitl\\.ac\\.in$", RegexOption.IGNORE_CASE)
 
-            if (!iiitlPattern.matches(emailText)) {
+
+            if (!AppConstants.IIITL_EMAIL_REGEX.matches(emailText)) {
                 Toast.makeText(this, "Please enter a valid IIITL email (e.g., name@iiitl.ac.in)", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
