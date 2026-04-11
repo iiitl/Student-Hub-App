@@ -41,7 +41,7 @@ class Details_Page : AppCompatActivity() {
             insets
         }
         val etemail=findViewById<EditText>(R.id.etemail)
-        val person = intent.getSerializableExtra(getString(R.string.extra_user_details)) as? UserDetailsModel
+        val person = intent.getSerializableExtra("EXTRA_USER_DETAILS") as? UserDetailsModel
         val etName=findViewById<EditText>(R.id.etName)
         profileImage=findViewById<ImageView>(R.id.profileImage)
 
@@ -63,10 +63,9 @@ class Details_Page : AppCompatActivity() {
                             etMobileDetails.setText(user.mobile ?: "")
 
                             if (!user.photo.isNullOrEmpty()) {
-                                val imageUrl = user.photo?.replace(getString(R.string.protocol_http),
-                                    getString(
-                                        R.string.protocol_https
-                                    ))
+                                val imageUrl = user.photo?.replace("http://",
+                                    "https://"
+                                    )
                                 Glide.with(this@Details_Page)
                                     .load(imageUrl)
                                     .circleCrop()
@@ -128,16 +127,14 @@ class Details_Page : AppCompatActivity() {
                 if(!(groups.contains(year))){
                     groups.add(year)
                 }
-                if(!(groups.contains(getString(R.string._0000)))){
-                    groups.add(getString(R.string._0000))
+                if(!(groups.contains("0000"))){
+                    groups.add("0000")
                 }
             }
 
             val userDetails= UserDetailsModel(etName.text.toString(),etemail.text.toString(), etMobileDetails.text.toString(),profileImageUrl,person?.uid,groups?: arrayListOf(),
-                getString(
-                    R.string._status
-                ))
-            Log.d(getString(R.string.hello_),userDetails.photo.toString())
+                "Online")
+            Log.d("Hello7",userDetails.photo.toString())
             FirebaseUserDatabaseUtils.saveUser(this,userDetails) { success ->
                 if (success) {
                     Toast.makeText(this, getString(R.string.user_saved), Toast.LENGTH_SHORT).show()
@@ -149,7 +146,7 @@ class Details_Page : AppCompatActivity() {
             }
 
             Intent(this, Dashboard::class.java).also {
-                it.putExtra(getString(R.string.extra_user_details), userDetails)
+                it.putExtra("EXTRA_USER_DETAILS", userDetails)
                 it.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(it)
                 finish()
@@ -160,9 +157,9 @@ class Details_Page : AppCompatActivity() {
         }
         profileImage.setOnClickListener {
             requestExternalStoragePermission(this)
-            Log.d(getString(R.string.hello), getString(R.string._hello))
-            pickImageLauncher.launch(getString(R.string._image))
-            Log.d(getString(R.string.hello), getString(R.string.hello))
+            Log.d("Hello", "Hello")
+            pickImageLauncher.launch("image/*")
+            Log.d("Hello", "Hello")
         }
 
         val logout=findViewById<com.google.android.material.button.MaterialButton>(R.id.logout)
@@ -184,9 +181,9 @@ class Details_Page : AppCompatActivity() {
     ) { uri: Uri? ->
         if (uri != null) {
             val url=""
-            Log.d(getString(R.string.hello_2), getString(R.string.hello_2))
+            Log.d("Hello2", "Hello2")
             uploadDocumentToServer(this,uri){ media->
-                Log.d(getString(R.string.hello_3),media.toString())
+                Log.d("Hello3",media.toString())
                 if(media!=null){
 //                    profileImageUrl = media.data.url
                 }
@@ -195,9 +192,8 @@ class Details_Page : AppCompatActivity() {
                 }
             }
             if (!uri.toString().isNullOrEmpty()) {
-                val imageUrl = uri.toString()?.replace(getString(R.string.protocol_http), getString(
-                    R.string.protocol_https
-                ))
+                val imageUrl = uri.toString()?.replace("http://", "https://"
+                )
                 Glide.with(this@Details_Page)
                     .load(imageUrl)
                     .circleCrop()

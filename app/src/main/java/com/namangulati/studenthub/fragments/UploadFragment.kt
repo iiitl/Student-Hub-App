@@ -49,7 +49,7 @@ class UploadFragment : Fragment() {
             binding.progressBar.visibility=View.VISIBLE
             if (subject.text.toString().isNotEmpty() && semester.text.toString().isNotEmpty() && year.text.toString().isNotEmpty() && exam.text.toString().isNotEmpty()) {
                 try{
-                    pickDocument.launch(getString(R.string.string_mime))
+                    pickDocument.launch("*/*")
                 } catch (error:Error){
                     Toast.makeText(requireContext(),
                         getString(R.string.unable_2_upload),Toast.LENGTH_SHORT).show()
@@ -97,7 +97,7 @@ class UploadFragment : Fragment() {
             uploadDocumentToServer(requireContext(), uri) { media ->
                 binding.progressBar.visibility=View.GONE
                 if (media != null) {
-                    Log.d(getString(R.string._hello),media.toString())
+                    Log.d("hello",media.toString())
                     uploadedUrl = media.data.url
                     Toast.makeText(requireContext(),
                         getString(R.string.msg_uploaded),Toast.LENGTH_SHORT).show()
@@ -107,7 +107,7 @@ class UploadFragment : Fragment() {
                 }
             }
         } else {
-            Log.d(getString(R.string.msg_uploadfragment), getString(R.string.msg_nofile_selected))
+            Log.d("UploadFragment", "No file selected")
         }
     }
 }

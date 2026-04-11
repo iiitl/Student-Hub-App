@@ -6,35 +6,14 @@
     <string name="error_password">Password must be at least 8 characters</string>
     <string name="password_reset">Password reset email sent! Check your inbox.</string>
     <string name="failed_message">Failed: %1$s</string>
-    <string name="failed_signin">Google sign-in failed</string>
     <string name="no_accounts_found">No Google accounts found. Please add a Google account to your device.</string>
     <string name="google_failedsign_in">Google sign-in failed: %1$s</string>
-    <string name="all_text">all</string>
-    <string name="extra_user_details">EXTRA_USER_DETAILS</string>
-
-    <string name="patterns">^[A-Za-z0-9._%+-]+@iiitl\\.ac\\.in$</string>
-
-    <string name="google_favicon">https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/250px-Google_Favicon_2025.svg.png</string>
-    <string name="user_canceled">user_canceled</string>
-    <string name="no_cred">no credentials available</string>
     <string name="enter_mobileno">Please enter mobile number</string>
     <string name="invalid_mob_no">Invalid mobile number</string>
     <string name="name_request">Please enter  Name</string>
-    <string name="usertoken">userTokens</string>
     <string name="user_saved">User saved!</string>
     <string name="user_save_failed">Failed to save user!</string>
     <string name="welcome_toast">Welcome %1$s to our App</string>
-    <string name="_0000">0000</string>
-    <string name="_status">Online</string>
-    <string name="_hello">Hello</string>
-    <string name="protocol_http">http://</string>
-    <string name="protocol_https">https://</string>
-    <string name="hello">Hello</string>
-    <string name="_image">image/*</string>
-    <string name="hello_2">Hello2</string>
-
-    <string name="hello_3">Hello3</string>
-    <string name="hello_">Hello7</string>
     <string name="unable_2_upload">Unable to Upload</string>
     <string name="error_fill_details">Please fill all the details</string>
     <string name="msg_paper_submitted">Paper Submitted</string>
@@ -42,9 +21,6 @@
     <string name="request_upload_docs">Please Upload Document</string>
     <string name="error_failed_upload">Failed to upload document</string>
     <string name="msg_uploaded">Uploaded</string>
-    <string name="msg_uploadfragment">UploadFragment</string>
-    <string name="msg_nofile_selected">No file selected</string>
-    <string name="string_mime">*/*</string>
     <string name="default_web_client_id">419626082076-dummy.apps.googleusercontent.com</string>
 
 

@@ -73,14 +73,14 @@ class MainActivity : AppCompatActivity() {
                 val currentUserUid = FirebaseAuth.getInstance().currentUser?.uid
                 if (currentUserUid != null) {
                     FirebaseFirestore.getInstance()
-                        .collection(getString(R.string.usertoken))
+                        .collection("userTokens")
                         .document(currentUserUid)
                         .set(mapOf("token" to token))
                 }
             }
         }
 
-        FirebaseMessaging.getInstance().subscribeToTopic(getString(R.string.all_text))
+        FirebaseMessaging.getInstance().subscribeToTopic("all")
 
         auth = Firebase.auth
         val currentUser = auth.currentUser
@@ -105,13 +105,13 @@ class MainActivity : AppCompatActivity() {
 
                     if (user.mobile?.length != 10) {
                         val intent = Intent(this, Details_Page::class.java)
-                        intent.putExtra(getString(R.string.extra_user_details), userDetails)
+                        intent.putExtra("EXTRA_USER_DETAILS", userDetails)
                         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                         startActivity(intent)
                         finish()
                     } else {
                         val intent = Intent(this, Dashboard::class.java)
-                        intent.putExtra(getString(R.string.extra_user_details), userDetails)
+                        intent.putExtra("EXTRA_USER_DETAILS", userDetails)
                         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                         startActivity(intent)
                         finish()
@@ -121,7 +121,7 @@ class MainActivity : AppCompatActivity() {
                     val userDetails = UserDetailsModel("", "", "", "", uid, arrayListOf())
 
                     val intent = Intent(this, Details_Page::class.java)
-                    intent.putExtra(getString(R.string.extra_user_details), userDetails)
+                    intent.putExtra("EXTRA_USER_DETAILS", userDetails)
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
                     finish()
@@ -145,7 +145,7 @@ class MainActivity : AppCompatActivity() {
             progressBar.visibility = View.VISIBLE
 
             val emailText = etEmail.text.toString().trim()
-            val iiitlPattern = Regex(getString(R.string.patterns), RegexOption.IGNORE_CASE)
+            val iiitlPattern = Regex("^[A-Za-z0-9._%+-]+@iiitl\\.ac\\.in$", RegexOption.IGNORE_CASE)
 
             if (!iiitlPattern.matches(emailText)) {
                 progressBar.visibility = View.GONE
@@ -166,10 +166,10 @@ class MainActivity : AppCompatActivity() {
         // 🔁 FORGOT PASSWORD
         findViewById<TextView>(R.id.tvForgotPassword).setOnClickListener {
             val emailText = etEmail.text.toString().trim()
-            val iiitlPattern = Regex(getString(R.string.patterns), RegexOption.IGNORE_CASE)
+            val iiitlPattern = Regex("^[A-Za-z0-9._%+-]+@iiitl\\.ac\\.in$", RegexOption.IGNORE_CASE)
 
             if (!iiitlPattern.matches(emailText)) {
-                Toast.makeText(this, R.string.error_invalid_email, Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.error_invalid_email), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -186,7 +186,7 @@ class MainActivity : AppCompatActivity() {
         val logoGoogle = findViewById<ImageView>(R.id.logo)
 
         Glide.with(this)
-            .load(getString(R.string.google_favicon))
+            .load("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/250px-Google_Favicon_2025.svg.png")
             .circleCrop()
             .into(logoGoogle)
 
@@ -209,7 +209,7 @@ class MainActivity : AppCompatActivity() {
                     val credential = credentialManager.getCredential(this@MainActivity, request)
                     FirebaseLoginAuth.handleSignIn(this@MainActivity, credential)
                 } catch (e: GetCredentialException) {
-                    Log.e(TAG, getString(R.string.failed_signin), e)
+                    Log.e(TAG, "Google sign-in failed", e)
                     Toast.makeText(this@MainActivity, e.message, Toast.LENGTH_SHORT).show()
                 } finally {
                     progressBar.visibility = View.GONE
