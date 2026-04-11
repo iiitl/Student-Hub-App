@@ -62,6 +62,12 @@ class Chat : AppCompatActivity() {
             replace(R.id.topPanel, panel)
             commit()
         }
+        val searchview = findViewById<SearchView>(R.id.searchView1)
+        searchview.setOnClickListener {
+            searchview.isIconified = false
+            searchview.requestFocusFromTouch()
+        }
+
 
 
         val progressBar = findViewById<ProgressBar>(R.id.progressBar)
@@ -160,8 +166,9 @@ class Chat : AppCompatActivity() {
             pic.visibility=View.GONE
             searchView.visibility=View.VISIBLE
             contactRecyclerView.visibility=View.VISIBLE
+                searchview.isIconified = true;
+                searchview.requestFocusFromTouch()
         }
-
 
     }
 

@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">StudentHub</string>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="default_web_client_id">
+            16844239358-shej8pqr4i3lc5vf90evlu2euc8n6u5k.apps.googleusercontent.com
+    </string>
 </resources>
