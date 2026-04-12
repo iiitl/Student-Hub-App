@@ -55,24 +55,30 @@ object FirebasePapersDatabaseUtils {
             }
     }
 
-    fun confirmPapers(context: Context,paper: NotConfirmedPapersModel, onResult: (Boolean) -> Unit){
+    fun confirmPapers(context: Context, paper: NotConfirmedPapersModel, onResult: (Boolean) -> Unit) {
         if (FirebaseApp.getApps(context).isEmpty()) {
             FirebaseApp.initializeApp(context)
         }
 
         val database = FirebaseFirestore.getInstance()
-        val papersRef = database.collection("papers")
-        val newRef = papersRef.document()
 
-        newRef.set(paper)
-            .addOnFailureListener { e ->
-                deletePaper(context,paper.key!!){
-                    onResult(true)
-                }
-                onResult(false)
-            }
+        val confirmedRef = database.collection("papers").document()
+        val unconfirmedRef = database.collection("notConfirmedPapers").document(paper.key!!)
+
+        val batch = database.batch()
+        batch.set(confirmedRef, paper)    // Fix 3: write to "papers"
+        batch.delete(unconfirmedRef)      // Fix 3: delete from "notConfirmedPapers"
+
+        batch.commit()
             .addOnSuccessListener {
                 onResult(true)
+            }
+            .addOnFailureListener { e ->
+                // Fix 1: deletePaper() removed — paper stays safe
+                // Fix 2: onResult called only once
+                Log.e("FirebasePapers", "confirmPapers failed: ${e.message}", e)
+                Toast.makeText(context, "Failed to confirm paper. Please try again.", Toast.LENGTH_SHORT).show()
+                onResult(false)
             }
     }
 
