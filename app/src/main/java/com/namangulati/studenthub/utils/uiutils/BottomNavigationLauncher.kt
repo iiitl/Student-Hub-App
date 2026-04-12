@@ -4,12 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.widget.Toast
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.google.firebase.FirebaseApp
-import com.google.firebase.auth.FirebaseAuth
-import com.namangulati.studenthub.MainActivity
 import com.namangulati.studenthub.R
 import com.namangulati.studenthub.admin.AcceptOrRejectPapers
-import com.namangulati.studenthub.controllers.OnlineOfflineStatus
 import com.namangulati.studenthub.models.UserDetailsModel
 import com.namangulati.studenthub.userPages.Chat
 import com.namangulati.studenthub.userPages.ChatBot
@@ -28,6 +24,7 @@ object BottomNavigationLauncher {
                 current.contains("ChatBot", ignoreCase = true) -> nav.selectedItemId = R.id.chatBot
                 current.contains("Chat", ignoreCase = true) -> nav.selectedItemId = R.id.nav_chat
                 current.contains("AcceptOrRejectPapers", ignoreCase = true) -> nav.selectedItemId = R.id.admin
+                current.contains("Details_Page", ignoreCase = true) -> nav.selectedItemId = R.id.nav_profile
             }
             nav.setOnItemSelectedListener { item ->
                 if (nav.selectedItemId == item.itemId) {
@@ -77,9 +74,8 @@ object BottomNavigationLauncher {
                     }
                 }
 
-                true
+                false
             }
         }
-
     }
 }
