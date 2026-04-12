@@ -98,6 +98,10 @@
             app:cardCornerRadius="28dp"
             app:strokeWidth="0dp"
             app:cardBackgroundColor="@color/white">
+            <androidx.fragment.app.FragmentContainerView
+                android:name="com.namangulati.studenthub.fragments.ProfileFragment"
+                android:layout_width="match_parent"
+                android:layout_height="0dp" />
 
             <com.google.android.material.bottomnavigation.BottomNavigationView
                 android:id="@+id/bottom_nav"

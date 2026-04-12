@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.namangulati.studenthub.Database.PapersRepository
 import com.namangulati.studenthub.LiveDataViewModel
 import com.namangulati.studenthub.R
@@ -38,6 +39,9 @@ class Dashboard : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_nav)
+        bottomNav.selectedItemId = R.id.nav_home
 
         val person = intent.getSerializableExtra("EXTRA_USER_DETAILS") as UserDetailsModel
         NavigationMenuLauncher.launchNavigationMenu(this,person)

@@ -18,6 +18,7 @@ import com.namangulati.studenthub.R
 import com.namangulati.studenthub.adapters.ChatsAdapter
 import com.namangulati.studenthub.adapters.ContactsAdapter
 import androidx.appcompat.widget.SearchView
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.namangulati.studenthub.fragments.ProfileFragment
 import com.namangulati.studenthub.models.ContactsModel
 import com.namangulati.studenthub.models.UserDetailsModel
@@ -49,9 +50,10 @@ class Chat : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_nav)
+        bottomNav.selectedItemId = R.id.nav_chat
         val person = intent.getSerializableExtra("EXTRA_USER_DETAILS") as UserDetailsModel
         launchNavigationMenu(this, person)
-        launchNavigationMenuBottom(this,person)
 
         val panel = ProfileFragment().apply {
             arguments = Bundle().apply {
@@ -62,6 +64,12 @@ class Chat : AppCompatActivity() {
             replace(R.id.topPanel, panel)
             commit()
         }
+        val searchview = findViewById<SearchView>(R.id.searchView1)
+        searchview.setOnClickListener {
+            searchview.isIconified = false
+            searchview.requestFocusFromTouch()
+        }
+
 
 
         val progressBar = findViewById<ProgressBar>(R.id.progressBar)
@@ -121,7 +129,7 @@ class Chat : AppCompatActivity() {
             progressBar1.visibility = View.GONE
         }
 
-        searchView = findViewById(R.id.searchView)
+        searchView = findViewById(R.id.searchView2)
         searchView.clearFocus()
         styleSearchView(searchView)
 
@@ -156,12 +164,17 @@ class Chat : AppCompatActivity() {
         })
 
         val pic=findViewById<TextView>(R.id.openContacts)
+        val searchview2 = findViewById<SearchView>(R.id.searchView2)
+        val searchEditText = searchview2.findViewById<EditText>(androidx.appcompat.R.id.search_src_text)
         pic.setOnClickListener{
             pic.visibility=View.GONE
             searchView.visibility=View.VISIBLE
             contactRecyclerView.visibility=View.VISIBLE
+            searchview2.setOnClickListener {
+                searchview2.isIconified = false;
+                searchEditText.requestFocus()
+            }
         }
-
 
     }
 
