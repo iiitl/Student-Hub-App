@@ -14,7 +14,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.namangulati.studenthub.LiveDataViewModel
 import com.namangulati.studenthub.R
 import com.namangulati.studenthub.adapters.AcceptOrRejectPapersAdapter
-import com.namangulati.studenthub.adapters.PapersAdapter
 import com.namangulati.studenthub.fragments.NewGroupFragment
 import com.namangulati.studenthub.fragments.ProfileFragment
 import com.namangulati.studenthub.fragments.UploadFragment
@@ -103,6 +102,9 @@ class AcceptOrRejectPapers : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView?>(R.id.bottom_nav)
+        bottomNav?.selectedItemId = R.id.admin
+        
         val person = intent.getSerializableExtra("EXTRA_USER_DETAILS") as? UserDetailsModel
         val email = person?.email ?: ""
         
