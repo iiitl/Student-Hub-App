@@ -99,6 +99,7 @@
             app:strokeWidth="0dp"
             app:cardBackgroundColor="@color/white">
             <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/topPanel1"
                 android:name="com.namangulati.studenthub.fragments.ProfileFragment"
                 android:layout_width="match_parent"
                 android:layout_height="0dp" />

@@ -10,12 +10,10 @@ import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.namangulati.studenthub.Database.PapersRepository
 import com.namangulati.studenthub.LiveDataViewModel
 import com.namangulati.studenthub.R
 import com.namangulati.studenthub.adapters.PapersAdapter
@@ -24,7 +22,6 @@ import com.namangulati.studenthub.fragments.UploadFragment
 import com.namangulati.studenthub.models.UserDetailsModel
 import com.namangulati.studenthub.uiutils.BottomNavigationLauncher.launchNavigationMenuBottom
 import com.namangulati.studenthub.uiutils.NavigationMenuLauncher
-import com.namangulati.studenthub.userPages.DashboardViewModel
 import com.namangulati.studenthub.utils.PermissionsUtils.reqNotificationPermission
 
 class Dashboard : AppCompatActivity() {
@@ -40,10 +37,14 @@ class Dashboard : AppCompatActivity() {
             insets
         }
 
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_nav)
-        bottomNav.selectedItemId = R.id.nav_home
+        val bottomNav = findViewById<BottomNavigationView?>(R.id.bottom_nav)
+        bottomNav?.selectedItemId = R.id.nav_home
 
-        val person = intent.getSerializableExtra("EXTRA_USER_DETAILS") as UserDetailsModel
+        val person = intent.getSerializableExtra("EXTRA_USER_DETAILS") as? UserDetailsModel
+            ?: run {
+                finish()
+                return
+            }
         NavigationMenuLauncher.launchNavigationMenu(this,person)
         launchNavigationMenuBottom(this,person)
 
@@ -72,8 +73,9 @@ class Dashboard : AppCompatActivity() {
                 state=1
             } else {
                 supportFragmentManager.beginTransaction().apply {
-                    remove(upload)
-                    commit()
+                    if (upload.isAdded) {
+                        supportFragmentManager.beginTransaction().remove(upload).commit()
+                    }
                 }
                 state=0
             }
@@ -92,4 +94,11 @@ class Dashboard : AppCompatActivity() {
             findViewById<ProgressBar>(R.id.progressBar).visibility = View.GONE
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        val bottomNav = findViewById<BottomNavigationView?>(R.id.bottom_nav)
+        bottomNav?.selectedItemId = R.id.nav_home
+    }
+
 }
