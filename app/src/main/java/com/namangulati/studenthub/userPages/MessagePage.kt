@@ -33,7 +33,8 @@ class MessagePage : AppCompatActivity() {
     private lateinit var messageList: ArrayList<Message>
     var receiverRoom: String? = null
     var senderRoom: String? = null
-
+    val handler = Handler(Looper.getMainLooper())
+    private lateinit var runnablestatus : Runnable
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -49,9 +50,9 @@ class MessagePage : AppCompatActivity() {
         setSupportActionBar(findViewById(R.id.toolbar))
         supportActionBar?.title = name
 
-        val handler = Handler(Looper.getMainLooper())
+
         val interval = 5000L
-        val runnable = object : Runnable {
+         runnablestatus = object : Runnable {
             override fun run() {
                 getOfflineOnlineStatus(this@MessagePage, ruid!!) { status ->
                     val color = if (status == "Online") "#00FF00" else "#FF0000"
@@ -64,7 +65,6 @@ class MessagePage : AppCompatActivity() {
             }
         }
 
-        handler.post(runnable)
 
         if (mobile != "0000000000") {
             findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar).setOnClickListener {
@@ -154,6 +154,15 @@ class MessagePage : AppCompatActivity() {
             }
 
         }
+    }
+    override fun onStart() {
+        super.onStart()
+        handler.post(runnablestatus)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        handler.removeCallbacks(runnablestatus)
     }
     private fun setupChatListener(chats: CollectionReference, roomId: String) {
         chats.document(roomId).collection("messages")
