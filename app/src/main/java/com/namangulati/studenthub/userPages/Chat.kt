@@ -95,8 +95,6 @@ class Chat : AppCompatActivity() {
                 displayedContactList.clear()
                 displayedContactList.addAll(contactList)
                 adapter.notifyDataSetChanged()
-                val params = contactRecyclerView.layoutParams
-                params.height = ViewGroup.LayoutParams.MATCH_PARENT
                 progressBar.visibility = View.GONE
             }
         }
@@ -108,16 +106,34 @@ class Chat : AppCompatActivity() {
         recyclerChatsView.adapter = adapter1
 
         loadAllChats(this, person.uid!!) { contactsList ->
+
+            // temporary test data used for testing
+//            val dummyList = ArrayList<ContactsModel>()
+//            for (i in 1..20) {
+//                dummyList.add(
+//                    ContactsModel(
+//                        name = "Test User $i",
+//                        email = "test$i@iiitl.ac.in",
+//                        uid = "uid_$i",
+//                        mobile = "9999999999",
+//                        url = ""
+//                    )
+//                )
+//            }
+//            chatList.clear()
+//            chatList.addAll(dummyList)
+//            displayedChatList.clear()
+//            displayedChatList.addAll(dummyList)
+
             val sortedList = contactsList.sortedByDescending { it.time }
             chatList.clear()
             chatList.addAll(sortedList)
             displayedChatList.clear()
             displayedChatList.addAll(sortedList)
 
+
             adapter1.notifyDataSetChanged()
 
-            val params = recyclerChatsView.layoutParams
-            params.height = ViewGroup.LayoutParams.MATCH_PARENT
             progressBar1.visibility = View.GONE
         }
 
@@ -155,11 +171,11 @@ class Chat : AppCompatActivity() {
 
         })
 
-        val pic=findViewById<TextView>(R.id.openContacts)
-        pic.setOnClickListener{
-            pic.visibility=View.GONE
-            searchView.visibility=View.VISIBLE
-            contactRecyclerView.visibility=View.VISIBLE
+        val pic = findViewById<TextView>(R.id.openContacts)
+        pic.setOnClickListener {
+            pic.visibility = View.GONE
+            searchView.visibility = View.VISIBLE
+            contactRecyclerView.visibility = View.VISIBLE
         }
 
 
@@ -173,11 +189,10 @@ class Chat : AppCompatActivity() {
     }
 
     private fun filterList(query: String?) {
-        var listToUpdate: List<ContactsModel>
-        if (query.isNullOrEmpty()) {
-            listToUpdate = contactList
+        val listToUpdate: List<ContactsModel> = if (query.isNullOrEmpty()) {
+            contactList
         } else {
-            listToUpdate = contactList.filter {
+            contactList.filter {
                 it.name.lowercase(Locale.ROOT).contains(query.lowercase(Locale.ROOT))
             }
         }
@@ -186,11 +201,10 @@ class Chat : AppCompatActivity() {
     }
 
     private fun filterList1(query: String?) {
-        var listToUpdate: List<ContactsModel>
-        if (query.isNullOrEmpty()) {
-            listToUpdate = chatList
+        val listToUpdate: List<ContactsModel> = if (query.isNullOrEmpty()) {
+            chatList
         } else {
-            listToUpdate = chatList.filter {
+            chatList.filter {
                 it.name.lowercase(Locale.ROOT).contains(query.lowercase(Locale.ROOT))
             }
         }
