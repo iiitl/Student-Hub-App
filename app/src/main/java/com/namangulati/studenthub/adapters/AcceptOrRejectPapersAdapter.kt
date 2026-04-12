@@ -1,5 +1,6 @@
 package com.namangulati.studenthub.adapters
 
+import android.app.AlertDialog
 import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
@@ -99,16 +100,26 @@ class AcceptOrRejectPapersAdapter (
                 return@setOnClickListener
             }
 
-            FirebasePapersDatabaseUtils.deletePaper(context,paper.key!!){
-                holder.itemView.post {
-                    val pos = holder.adapterPosition
-                    if (pos != RecyclerView.NO_POSITION) {
-                        (papers as MutableList).removeAt(pos)
-                        notifyItemRemoved(pos)
-                        notifyItemRangeChanged(pos, papers.size)
+            AlertDialog.Builder(context)
+                .setTitle("Reject Paper")
+                .setMessage("Are you sure you want to permanently delete this paper? This action cannot be undone.")
+                .setPositiveButton("Reject") { dialog, _ ->
+                    FirebasePapersDatabaseUtils.deletePaper(context,paper.key!!){
+                        holder.itemView.post {
+                            val pos = holder.adapterPosition
+                            if (pos != RecyclerView.NO_POSITION) {
+                                (papers as MutableList).removeAt(pos)
+                                notifyItemRemoved(pos)
+                                notifyItemRangeChanged(pos, papers.size)
+                            }
+                        }
                     }
+                    dialog.dismiss()
                 }
-            }
+                .setNegativeButton("Cancel") { dialog, _ ->
+                    dialog.dismiss()
+                }
+                .show()
         }
 
     }
